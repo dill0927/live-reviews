@@ -12,3 +12,7 @@ Go の API は、oapi-codegen が `api/openapi.yaml` から生成するルータ
 
 - 権限の範囲は、関数の役割を分けることで抑える。API の関数には「DB への接続」と「一時置き場への presigned POST の発行」だけを与え、S3 からの読み取りと削除は画像変換の関数にだけ与える。
 - Terraform のモジュールは「ルートと関数の対応表」を受け取る形にしておき、将来、権限や負荷の性質に応じて関数を分けられるようにする。
+
+## 追記（2026-10-26）
+
+アダプタには Lambda Web Adapter（AWS 公式のレイヤー）を採った。Go のプログラムはポートで待つ普通の Web サーバーのままで、Lambda Web Adapter がイベントを HTTP に変えて送るので、Lambda 用の入口 `cmd/lambda` は作らず、`cmd/api` をローカルと Lambda で共用する。「同じハンドラを共有し、Lambda 固有のコードを入口に閉じる」という決定の中身は変わらない（Lambda 固有のものは Go のコードからレイヤーと環境変数に移った）。経緯は `.scratch/backend-infra/issues/11-go-layout.md`。

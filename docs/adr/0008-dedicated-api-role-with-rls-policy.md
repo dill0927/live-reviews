@@ -14,4 +14,5 @@ Go の API は `postgres` ではなく、`app` のテーブルの読み書きだ
 - `app` にテーブルを作るときは、RLS の有効化、`sekirepo_api` のポリシー、grant の 3 つを必ず書く。`supabase/tests/database/api_role.test.sql` が全テーブルでそろっているかを確かめる。
 - `sekirepo_api` のパスワードはリポジトリに書かない。ローカルは `make db-reset` で固定の値を設定し、dev / prod は SQL エディタで設定する。Supavisor 経由のユーザー名は `sekirepo_api.<project-ref>`。
 - `sekirepo_api` は `auth`・`extensions` に触れない。匿名ユーザーの削除のように `auth` を触る処理は、pg_cron のジョブ（`postgres` の権限）で行う。
+- 例外は退会（`DELETE /me`）だけ。`app.delete_user(uuid)` を `security definer`（`postgres` の権限）で作り、`sekirepo_api` にはその実行だけを許可して `auth.users` の行を消させる（2026-11-02 追記）。Supabase の secret key で Auth の管理 API を呼ぶ案は、全テーブルの RLS を飛び越える鍵を Lambda に持たせることになるので取らなかった。管理 API との違いは Supabase の監査ログが残らないことだけで、セッションなどは cascade で消える。関数は 1 行を消すだけにし、ほかの `auth` の操作はこの経路に足さない。
 - `config.toml` は dev と prod で共通。prod は今のフロントが Data API を使っているので、切り替えまで prod には `supabase config push` しない。

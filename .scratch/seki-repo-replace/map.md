@@ -2,7 +2,7 @@
 
 Label: wayfinder:map
 Status: 完了（2026-10-20）。チケット 14 件はすべて解決済み。次は下の「領域別マップへの引き継ぎ」に沿って、領域別マップを立ち上げる。
-領域別マップ：[データモデル](../data-model/map.md)（2026-10-21 作成、2026-10-26 完了）
+領域別マップ：[データモデル](../data-model/map.md)（2026-10-21 作成、2026-10-26 完了）、[バックエンド＋インフラ](../backend-infra/map.md)（2026-10-26 作成）
 
 ## Destination
 
@@ -95,7 +95,7 @@ SEKI-REPO リプレイスについて、領域をまたぐアーキテクチャ�
 - **領域別マップの中身**：データモデル（テーブル設計、RLS の要否、マイグレーション）／バックエンド（レイヤー構成、エンドポイント、エラー設計）／インフラ（Terraform モジュールの分け方）／フロントエンド（features 構成、shadcn/ui の導入）／UI/UX（ダークモード、投稿フロー）／CI/CD・ドキュメント。横断の判断が固まるにつれて、それぞれ独立したマップとして立ち上げる。
 - **監視とログ**：CloudWatch Logs の保持期間とコスト、エラー通知をどうするか。
 - **テスト戦略**：Go の層ごとのテスト、E2E をどこまでやるか。API 契約はスキーマ先行で決まったので、スキーマに対する契約テスト（実装がスキーマどおりのレスポンスを返すか）をどこで行うかも含む。
-- **CI/CD の詳細**：GitHub Actions と AWS の OIDC 連携、どのタイミングで plan/apply するか。環境は dev と prod の 2 つ（PR で dev、main で prod に反映する流れを想定）、state は S3 backend、OIDC ロールは bootstrap で作ることが決まっている。
+- **CI/CD の詳細**：GitHub Actions と AWS の OIDC 連携、どのタイミングで plan/apply するか。環境は dev と prod の 2 つ（PR で dev、main で prod に反映する流れを想定）、state は S3 backend、OIDC ロールは bootstrap で作ることが決まっている。apply を打つ場所は 1 か所にまとめる（Lambda の zip をローカルと CI でビルドすると差分が出うるため）。CI 用の Cloudflare の API トークンは手元のものと別に発行する（「[Terraform の構成](../backend-infra/issues/16-terraform-layout.md)」から）。
 - **普段の作業で使う AWS の認証**：IAM Identity Center の作業用ユーザーを作るか、`aws login` で足りるか。ルートユーザーを日常的に使わないためのもので、インフラのマップで扱う。
 - **ディレクトリの再配置**：モノレポ化（frontend/・backend/・infrastructure/・api/・supabase/）の実作業。ローカル開発環境とフロントのデータ取得の方針が決まったので、領域別マップの最初の作業として扱う。
 
