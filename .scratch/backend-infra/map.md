@@ -1,7 +1,7 @@
 # バックエンド＋インフラ（領域別マップ）
 
 Label: wayfinder:map
-Status: チケットはすべて解決済み（2026-11-02）。「Not yet specified」の 2 つ（CloudFront のキャッシュ・CORS）がフロントエンドのマップの結論待ち。決まったら戻ってチケットにする（2026-10-26 作成）
+Status: チケットはすべて解決済み（2026-11-02）。「Not yet specified」の 2 つ（CloudFront のキャッシュ・CORS）はフロントエンドのマップで決まった（2026-11-25）。匿名の座席レポの付け替えと、座席レポの書き込みの後の再検証の呼び出し、sitemap 用のエンドポイント、`validation` のエラーの形はフロントエンドのマップから戻ってきた。決まったら戻ってチケットにする（2026-10-26 作成）
 親：[SEKI-REPO リプレイス（メタマップ）](../seki-repo-replace/map.md) の「領域別マップへの引き継ぎ」の 2 番目
 
 ## Destination
@@ -49,10 +49,16 @@ Status: チケットはすべて解決済み（2026-11-02）。「Not yet specif
 - [Go のテスト戦略](issues/19-go-test-strategy.md) — 標準の `testing`＋`go-cmp` のテーブル駆動。主力は `httptest` でミドルウェアから db までを通してローカルの Supabase に当てる HTTP のテストで、kin-openapi のレスポンス検証を挟んで契約テストも兼ねる（GET 以外に `security` があるかのテストも 1 本）。service のテストは投稿数の制限の境目だけ。データは片付けず、テストごとに新しい uuid と IP を使って全部 `t.Parallel()`。アプリは `sekirepo_api`、準備は `postgres` でつなぐ。JWT は自前の ES256 の鍵と `httptest` の JWKS。画像は小さな `testdata/`、`app.delete_user` は pgTAP。`make test` は DB がなければ失敗させる。縦切りごとに正常系と主な異常系の HTTP のテストを完了条件にする
 - [画像変換の Lambda のメモリ設定の実測](issues/20-image-lambda-memory.md) — メモリ 1024MB・タイムアウト 10 秒（`GOMEMLIMIT` なし）。48MP を通すと Go が約 540MB まで使い、256MB は OOM、512MB は上限ぎりぎり。1024MB は写真 1 枚 1.4〜1.6 秒（48MP で 2.2 秒）で GB 秒も最安、1769MB は 0.3 秒しか縮まない。Graviton の 1 コアは M4 の約 3 倍遅い（試作：ブランチ `prototype/webp-arm64`）
 
+- [CloudFront のキャッシュと CORS](../frontend/issues/07-cloudfront-cache-and-cors.md)（フロントエンドのマップで決定）— API の CloudFront はマネージドの `CachingDisabled`（ISR と二重にせず、再検証の後に古いレスポンスでページを作り直さないため）。CORS は Go のミドルウェアのいちばん外側で `rs/cors` が返し（エラーにも付け、プリフライトは 204）、API Gateway の CORS 設定は使わない。API Gateway のルートは `OPTIONS` も Lambda へ通し、CloudFront の `allowed_methods` は 7 つ。オリジンは環境ごとに 1 つを Lambda の環境変数 `CORS_ALLOWED_ORIGINS` で渡す。アップロード用の S3 は `aws_s3_bucket_cors_configuration` で `POST` だけを同じオリジンに許可する（tfvars の 1 つの変数から両方へ）。縦切り 1 で作る
+
 ## Not yet specified
 
-- **CloudFront のキャッシュ**：公開 API の GET を CloudFront でキャッシュするか。エンドポイントの一覧は決まった（公開の GET は誰にでも同じレスポンス）ので、残るはフロントのマップの ISR の判断。
-- **CORS**：www と api のオリジンをまたぐ呼び出しの設定。JWT をどこに保存するか（フロントのマップ）と、認証の形が決まってから。
+- **匿名の座席レポの付け替え**：匿名ユーザーが既存の本登録のアカウントにログインしたとき、匿名で書いた座席レポ（と `app.idols.created_by`）を移すエンドポイント（仮：`POST /me/merge-anonymous`、本文に匿名ユーザーの JWT）。Go は匿名の JWT も同じ検証にかけ、`is_anonymous = true` を確かめて 1 つのトランザクションで移す。`app.post_logs` は移さない。フロントのマップの「[ブラウザでの認証と XSS 対策](../frontend/issues/05-auth-in-browser.md)」で決まった。縦切り 5（本登録とログイン）の前にチケットにする。
+- **座席レポの書き込みの後の再検証の呼び出し**：Go が座席レポの投稿・編集・削除をコミットした後、レスポンスを返す前に `POST {FRONTEND_ORIGIN}/api/revalidate` を呼ぶ（本文 `{ venue_id, seat_report_id }`、秘密の値はヘッダー、タイムアウト 2 秒、失敗しても書き込みは成功として返し WARN）。秘密は 4 つ目の `REVALIDATE_SECRET`（Parameter Store の SecureString）、`FRONTEND_ORIGIN` は Lambda の環境変数（dev は `https://develop--<サイト名>.netlify.app`、prod は `https://www.sekirepo.com`、ローカルは空で呼ばない）。フロントエンドのマップの「[投稿直後の一覧への反映](../frontend/issues/06-post-and-revalidation.md)」で決まった。縦切り 3（匿名での投稿）の前にチケットにする。
+- **sitemap 用の座席レポ全件のエンドポイント**：座席レポ全件の `id` と `updated_at` だけを返す（仮：`GET /sitemap/seat-reports`、認証不要、上限 5 万件）。フロントの `sitemap.ts` が 1 時間ごと（`cacheLife('hours')`）に呼ぶ。`GET /seat-reports` をカーソルで最後まで呼ぶと、件数が増えたときに呼び出しが多くなるため。フロントエンドのマップの「[OG 画像・sitemap・generateMetadata](../frontend/issues/13-og-sitemap-metadata.md)」で決まった。縦切り 2（座席レポの閲覧）の前にチケットにする。
+
+- **`validation` のエラーの形**：`errors` を `[{ "pointer": "/ratings/visibility", "detail": "..." }]`（`pointer` は本文の JSON Pointer、RFC 9457 の例と同じ）にし、`detail` は日本語にする（kin-openapi が作る英語のメッセージもそろえる）。フロントは `pointer` を項目名に変えてフォームに付ける。フロントエンドのマップの「[投稿フォームと画像アップロード](../frontend/issues/14-post-form-and-image-upload.md)」で決まった。縦切り 3（匿名での投稿）の前にチケットにする。
+
 ## Out of scope
 
 - GitHub Actions の OIDC ロール、dev と prod への plan/apply の流れ、`supabase db push` の実行タイミング、Supabase への定期アクセスの cron：CI/CD のマップで扱う。

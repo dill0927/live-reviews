@@ -64,3 +64,9 @@ TTL はどれも 3600 秒。CAA はなく、DNSSEC もオフ（`.com` に DS が
 - [監視とログ](18-monitoring-and-logs.md)へ：SES のバウンス率と苦情率（高くなるとアカウントが審査に戻される。しきい値は確認が必要）を見張るか。
 - [Supabase の設定の分け方と Auth の設定](14-supabase-config-and-auth.md)：prod のメールを SES の SMTP（`email-smtp.ap-northeast-1.amazonaws.com`）に改めた（チケットに改訂を追記済み）。
 - 縦切り 1 へ：上の切り替えの順番、SES のドメインの認証と本番利用の申請、DNSSEC の有効化。
+
+補足（フロントエンドのマップの「[ホスティングの決定](../../frontend/issues/03-hosting-decision.md)」から）（2026-11-09 取り消し：Workers Free の CPU 時間に収まらなかったので、フロントエンドのマップの「[ホスティングの決め直し](../../frontend/issues/11-hosting-redecision.md)」で決め直す）：フロントは Cloudflare Workers に載せる。新しいフロントに切り替える日に、`dns/` から `www` の CNAME（Vercel）とルートの A（Vercel）を消す。`www` は Worker のカスタムドメイン（Wrangler が DNS レコードと証明書を自動で作る）。ルートは、プロキシをオンにしたダミーの A（`192.0.2.1`）と Cloudflare の Redirect Rule で `https://www.sekirepo.com/...` へ 301。dev のフロントは `www-dev.sekirepo.com`（同じく Worker のカスタムドメイン）。CAA を置かない理由（Vercel の認証局）は、切り替えたあとはなくなる。
+
+補足（フロントエンドのマップの「[ホスティングの決め直し](../../frontend/issues/11-hosting-redecision.md)」から）：フロントは Netlify Free に載せる（条件付き。「[Netlify Free の試作](../../frontend/issues/12-netlify-prototype.md)」で確かめる）。DNS は Cloudflare のまま。新しいフロントに切り替える日に、`dns/` の `www` の CNAME の行き先を Netlify のサイトに変え、ルートの A（Vercel）を消す。ルートは上の補足のとおり、ダミーの A（`192.0.2.1`、プロキシをオン）と Redirect Rule で `https://www.sekirepo.com/...` へ 301。dev のフロントは `www-dev.sekirepo.com`（`develop` のブランチデプロイ）。`www` と `www-dev` はプロキシをオフにする見込み（試作で確かめる）。証明書は Netlify が発行する。
+
+補足（フロントエンドのマップの「[Netlify Free の試作](../../frontend/issues/12-netlify-prototype.md)」から）：Netlify Free で確定。`www-dev` のレコードは作らない（DNS が Cloudflare にあると、ブランチデプロイに好きな名前を付けられないため。dev は `develop--<サイト名>.netlify.app`）。`www` の CNAME は Netlify のサイト（`<サイト名>.netlify.app`）へ、Cloudflare のプロキシはオフ（Netlify の推奨。オンだと証明書を出せない）。

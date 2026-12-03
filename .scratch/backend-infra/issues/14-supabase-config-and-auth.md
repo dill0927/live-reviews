@@ -75,3 +75,5 @@ ADR は作らない。設定の置き場所は、あとから Terraform に移�
 - 縦切り「匿名での投稿」へ：その前に、dev 用の Turnstile のウィジェットとローカル・dev 共用の OAuth アプリを作り、`config.toml` を上の表のとおりに直し、`supabase/.env.example` を足して、dev に push する。上の「確かめること」もここで行う。
 - フロントエンドのマップへ：Turnstile のウィジェットを、匿名サインイン・メールとパスワードのログイン・新規登録・パスワードの再設定に置き、`captchaToken` を渡す。サービス名（「SEKI-REPO」のままか「せきれぽ！」などにするか）を決める。
 - CI/CD のマップへ：prod への `config push` を、新しいフロントへの切り替えの手順に入れる（順番と実行する人）。CI から push するか。定期アクセスの cron（prod だけ、1 日数回の `GET /health`）。
+
+補足（フロントエンドのマップの「[Netlify Free の試作](../../frontend/issues/12-netlify-prototype.md)」から）：上の表の「Vercel の develop ブランチの URL」は、Netlify の `https://develop--<サイト名>.netlify.app` になる（dev の `site_url` とリダイレクトを許す URL）。

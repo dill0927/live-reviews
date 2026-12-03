@@ -69,3 +69,9 @@ ADR は書かない（どれもあとから変えられ、トレードオフも�
 - CI/CD のマップへ：apply を打つ場所を 1 か所にする（Lambda の zip の差分のため）。CI 用の Cloudflare のトークンは手元のものと別に発行する。ロックファイルには linux_amd64 のハッシュを入れてある。
 
 補足（「[DNS の移行と証明書の計画](17-dns-and-certificates.md)」から）：Cloudflare のゾーンは管理画面で手で作り、`dns/` は `zone_id` を変数で受けてレコードだけを作る。prod のメールは Resend から Amazon SES に改めたので、`dns/` に Resend のレコードは入れない。SES のドメインの認証・DKIM の CNAME 3 件・SMTP 用の IAM ユーザーは `environments/prod` のルートに直接書く。
+
+補足（フロントエンドのマップの「[ホスティングの決定](../../frontend/issues/03-hosting-decision.md)」から）（2026-11-09 取り消し：Workers Free の CPU 時間に収まらなかったので、フロントエンドのマップの「[ホスティングの決め直し](../../frontend/issues/11-hosting-redecision.md)」で決め直す）：フロントは Cloudflare Workers に載せる。Worker 本体・カスタムドメイン・Durable Objects は Wrangler（`frontend/wrangler.jsonc`）が持ち、Terraform は触らない。Terraform は `environments/dev`・`prod` のルートに直接、ISR のキャッシュの R2 バケット（`sekirepo-<env>-web-cache`）を作る。オンデマンド再検証を使うなら D1 も足す。Terraform 用の Cloudflare のトークンに R2（と D1）の編集権限を足す。Redirect Rule（ルートから www への 301）は `dns/` に置く。
+
+補足（フロントエンドのマップの「[ホスティングの決め直し](../../frontend/issues/11-hosting-redecision.md)」から）：フロントは Netlify Free に載せる（条件付き）。上の補足の R2・D1 と、Cloudflare のトークンへの R2・D1 の権限の追加はなくなった。Terraform が持つのは、`dns/` の `www`・`www-dev` の CNAME（Netlify 向け）と Redirect Rule だけ。Netlify のサイトは画面で一度だけ作り、ビルドの設定は `frontend/netlify.toml` に置く。
+
+補足（フロントエンドのマップの「[Netlify Free の試作](../../frontend/issues/12-netlify-prototype.md)」から）：Netlify Free で確定。`dns/` に `www-dev` の CNAME は作らない。Terraform が持つのは `www` の CNAME（プロキシはオフ）と Redirect Rule だけ。
