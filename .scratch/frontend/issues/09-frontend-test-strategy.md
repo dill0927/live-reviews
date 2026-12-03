@@ -94,3 +94,8 @@ Blocked by: 08
 - このチケット。
 - 「[投稿フォームと画像アップロード](14-post-form-and-image-upload.md)」に申し送りを足した。
 - ADR と CONTEXT.md は変えない（どれもあとから直せ、新しい用語もないため）。
+
+### 追記（2026-12-03、「[新しい frontend/ の土台を作る](../../ui-ux/issues/01-new-frontend-scaffold.md)」から）
+
+- Vitest・Testing Library・jsdom・jest-dom・user-event は土台で入れた（版は同チケットの表）。MSW・openapi-msw は縦切り 1 で足す。
+- `vite-tsconfig-paths` は使わず、Vite 標準の `resolve.tsconfigPaths: true` にした。
