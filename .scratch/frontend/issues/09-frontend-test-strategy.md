@@ -33,7 +33,7 @@ Blocked by: 08
   - フックだけのテスト（薄いので、コンポーネントのテストで足りる）
   - async の Server Component と、キャッシュする取得関数（`features/*/server.ts`）。Vitest は async の Server Component に対応しておらず、公式も E2E を勧めている（[Next.js の Vitest のガイド](https://nextjs.org/docs/app/guides/testing/vitest)で確認）。中身も API を呼んで並べるだけなので、E2E（CI/CD のマップ）に任せる
   - スナップショットテスト、見た目の回帰テスト、`page.tsx`・`layout.tsx`
-  - a11y の自動チェック（axe）。入れるかは UI/UX のマップで決める
+  - a11y の自動チェック（axe）。入れるかは UI/UX のマップで決める → 「[アクセシビリティの基準](../../ui-ux/issues/05-accessibility-baseline.md)」で、共通の部品のテストにだけ入れると決めた（`vitest-axe`）。画面のテストには入れない
 
 **ツール**
 

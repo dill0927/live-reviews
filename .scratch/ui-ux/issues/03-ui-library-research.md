@@ -21,7 +21,7 @@ Next.js 16（React 19.3・Turbopack）と Tailwind v4 で使う UI ライブラ�
 
 ## Answer
 
-調査：[docs/research/ui-library.md](../../../docs/research/ui-library.md)
+調査：[docs/research/ui-library.md](../../../docs/research/ui-library.md)、[docs/research/ui-libraries.md](../../../docs/research/ui-libraries.md)（同じ問いを 2 つのサブエージェントが別々に調べた。大筋は一致し、矛盾はない。後者は配られている JS を読んで確かめた箇所が多く、2 週間ルールに沿った版と推奨案も書いている）
 
 - **shadcn/ui は 2026-07 から Base UI が既定**（Radix は `-b radix` で選べ、非推奨ではない）。同じ月に React Aria も土台に加わった。配り方はコードのコピーで、Tailwind v4・React 19 に対応済み（OKLCH の CSS 変数＋`@theme inline`、ダークモードは next-themes）。
 - **Radix は保守は続く（WorkOS、2026-10 にもコミット）が Combobox・Drawer・日付の入力がない**。shadcn/ui の Radix 版でも Combobox は Base UI、Drawer は保守の止まった `vaul`。
@@ -31,3 +31,8 @@ Next.js 16（React 19.3・Turbopack）と Tailwind v4 で使う UI ライブラ�
 - **今の固定の CSP（`'unsafe-inline'` あり）で止まる書き方は見つからなかった**（インラインの `<style>`・`style` 属性・next-themes の `<script>` はどれも通る）。
 - アイコンは lucide-react（1.87.0、shadcn/ui の例と同じ）、トーストは Sonner（2.0.8、shadcn/ui の全土台で使う）が組みの定番。旧サイトの react-icons・react-hot-toast もリリースは続いている。
 - 未確認：IME の実機の挙動、Turbopack・Cache Components の下でのビルド、React Aria の並べ替えのタッチ・読み上げ、CSP の違反がコンソールに出ないか。
+- 補足（ui-libraries.md から）：
+  - 2 週間ルールに沿った版：@base-ui/react 1.9.0、react-aria-components 1.22.1（1.23.0 は 12-02 公開）、lucide-react 1.75.0、sonner 2.0.8。
+  - React Aria の公式の Next.js 手順はルートレイアウトで `headers()` を読み、Cache Components のキャッシュと衝突する。日本語だけなので `ja-JP` 固定で避けられる見込み（未確認）。
+  - **lucide-react 1.x ではブランドのロゴ（Google・X など）が削除された**。ログインのボタンのロゴは SVG を自分で置く。
+  - 推奨案（決定ではない）：shadcn/ui の Base UI 版、トーストは shadcn の `toast`（Base UI）、アイコンは lucide-react。日付は `<input type="date" max>`、画像の並べ替えは「上へ・下へ」のボタンから。次の候補は React Aria 版。

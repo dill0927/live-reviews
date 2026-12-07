@@ -67,3 +67,5 @@ Blocked by: 06, 08
 - バックエンド＋インフラのマップへ（「Not yet specified」に追記）：sitemap 用に、座席レポ全件の `id` と `updated_at` だけを返すエンドポイント（仮：`GET /sitemap/seat-reports`、認証不要、上限 5 万件）。縦切り 2 の前にチケットにする。
 - 「[環境変数と dev/prod の切り替え](15-env-and-environments.md)」へ：環境を見分ける値（`robots.ts` と `X-Robots-Tag` の切り替え）と、環境ごとのサイトの URL（`metadataBase`・canonical・sitemap）。
 - UI/UX のマップへ：座席レポの OG カードとトップの固定の OG 画像の見た目。
+
+追記（2026-12-04、[別の方向性との見比べ（1 回だけ）](../../ui-ux/issues/12-alternative-direction-comparison.md) から）：会場の平均は「3 軸」ではなく、ファンサを含む 4 軸と総合評価（4 軸の平均）と件数になった。

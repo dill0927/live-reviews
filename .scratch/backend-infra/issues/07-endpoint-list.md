@@ -65,3 +65,5 @@ Go の API のエンドポイントを一覧にする。決めるのは、パス
 - [Supabase の設定の分け方と Auth の設定](14-supabase-config-and-auth.md)へ：定期アクセスの cron は `GET /health` を叩けば DB に触れる。
 - フロントエンドのマップへ：「自分がいいねしたか」「自分のレポか」は ISR のあとでブラウザが `/me/likes` と JWT の `sub` で埋める。
 - UI/UX のマップへ：匿名の投稿者の表示（「匿名ユーザー」）、編集で存在しないアイドルに直したいときは消して投稿し直す。
+
+追記（2026-12-04、[別の方向性との見比べ（1 回だけ）](../../ui-ux/issues/12-alternative-direction-comparison.md) から）：`GET /venues/{id}` に含める会場の平均は、ファンサを含む 4 軸と総合評価（4 軸の平均）と件数にする。
