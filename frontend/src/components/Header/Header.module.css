@@ -1,0 +1,25 @@
+.header {
+  background: var(--color-header-bg);
+  box-shadow: var(--shadow-header);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-inline-size: var(--container-content);
+  margin-inline: auto;
+  padding: 8px 16px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--spacing-tap);
+  color: var(--color-accent-text);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: var(--leading-heading);
+  text-decoration: none;
+}

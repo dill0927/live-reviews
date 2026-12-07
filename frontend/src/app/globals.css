@@ -1,1 +1,38 @@
-@import "tailwindcss";
+@import "../styles/tokens/primitive.css";
+@import "../styles/tokens/semantic.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* 上に残す要素・下に固定する要素の裏にフォーカスが隠れないよう、高さが決まったら部品の側で値を入れる */
+  scroll-padding-block: var(--scroll-padding-top, 0) var(--scroll-padding-bottom, 0);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-zen-maru-gothic), sans-serif;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

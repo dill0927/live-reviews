@@ -1,0 +1,56 @@
+/*
+ * 生の値（パレット）。名前は「色相-明るさの段階」で付ける。
+ * 部品からは直接使わず、semantic.css の意味のトークンを通して使う。
+ * 値の出どころと選んだ理由は frontend/DESIGN.md を参照。
+ */
+:root {
+  --white: #ffffff;
+  --gray-300: #d4d4d4;
+
+  --mint-50: #f2fbf8;
+  --mint-200: #c4eadd;
+  --mint-300: #aee5d3;
+  --mint-500: #4fc4a3;
+  --mint-600: #2f9a7c;
+  --mint-700: #1f7a62;
+
+  --periwinkle-200: #c9ccf8;
+  --periwinkle-300: #a9aefa;
+  --periwinkle-400: #949af3;
+  --periwinkle-500: #8288e2;
+
+  --cocoa-600: #75676a;
+  --cocoa-900: #3f3436;
+
+  --night-100: #ececf3;
+  --night-300: #b8b8c8;
+  --night-600: #5e5e74;
+  --night-700: #55556a;
+  --night-800: #3a3a48;
+  --night-850: #33344a;
+  --night-900: #24242d;
+  --night-950: #16161c;
+
+  --peach-100: #ffe2d9;
+  --peach-200: #ffd9cc;
+  --peach-900: #3d302c;
+
+  --yellow-100: #ffe9a8;
+  --yellow-400: #ffbe2e;
+
+  --green-500: #3fae84;
+  --green-600: #2e8f6a;
+  --pink-300: #ff9db3;
+  --pink-500: #e8678f;
+  --pink-600: #d9577f;
+  --mustard-400: #e9a227;
+  --mustard-600: #a8740a;
+  --sky-300: #8fd0f0;
+  --blue-500: #5a9bdc;
+  --blue-600: #3f82c4;
+
+  --red-300: #ff8a80;
+  --red-700: #b3123d;
+  --amber-300: #f0c060;
+  --amber-800: #8a5a00;
+}

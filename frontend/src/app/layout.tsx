@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { Header } from "@/components/Header/Header";
+import { applyStoredThemeScript } from "@/components/ThemeSwitch/theme";
+import { zenMaruGothic } from "@/styles/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -7,8 +10,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja">
-      <body>{children}</body>
+    // data-theme は描く前に <head> の script が付けるので、React との食い違いを許す
+    <html lang="ja" className={zenMaruGothic.variable} suppressHydrationWarning>
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: applyStoredThemeScript }} />
+      </head>
+      <body>
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }

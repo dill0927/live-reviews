@@ -1,0 +1,92 @@
+/*
+ * 意味のトークン。部品からはここの名前だけを使う。
+ * 色は light-dark(ライト, ダーク) で持ち、:root の color-scheme でどちらかが選ばれる。
+ * 用途と使ってよい組み合わせ・コントラストの表は frontend/DESIGN.md。
+ */
+:root {
+  color-scheme: light dark;
+
+  &[data-theme="light"] {
+    color-scheme: light;
+  }
+  &[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  /* 面 */
+  --color-bg: light-dark(var(--mint-50), var(--night-950));
+  --color-header-bg: light-dark(var(--mint-50), var(--night-900));
+  --color-surface: light-dark(var(--white), var(--night-800));
+
+  /* 文字 */
+  --color-text: light-dark(var(--cocoa-900), var(--night-100));
+  --color-text-muted: light-dark(var(--cocoa-600), var(--night-300));
+
+  /* メインの色。accent は塗り専用で、上の文字は on-accent。文字で見せるときは accent-text */
+  --color-accent: light-dark(var(--mint-500), var(--periwinkle-400));
+  --color-on-accent: light-dark(var(--cocoa-900), var(--night-950));
+  --color-accent-text: light-dark(var(--mint-700), var(--periwinkle-300));
+
+  /* 枠線。control は操作する部品（3:1 以上）、card は飾り */
+  --color-border-control: light-dark(var(--mint-600), var(--periwinkle-500));
+  --color-border-card: light-dark(var(--mint-200), var(--night-700));
+
+  /* アイドルのタグ */
+  --color-tag: light-dark(var(--peach-100), var(--peach-900));
+  --color-on-tag: light-dark(var(--cocoa-900), var(--peach-200));
+
+  /* 評価 */
+  --color-star: var(--yellow-400);
+  --color-star-off: light-dark(var(--gray-300), var(--night-600));
+  --color-axis-visibility: light-dark(var(--green-600), var(--green-500));
+  --color-axis-fan-service: light-dark(var(--pink-600), var(--pink-500));
+  --color-axis-facilities: light-dark(var(--mustard-600), var(--mustard-400));
+  --color-axis-access: light-dark(var(--blue-600), var(--blue-500));
+
+  /* 状態 */
+  --color-error-text: light-dark(var(--red-700), var(--red-300));
+  --color-warning-text: light-dark(var(--amber-800), var(--amber-300));
+
+  --color-focus-ring: light-dark(var(--mint-700), var(--periwinkle-300));
+
+  /* マスコット。輪郭と体はテーマで変え、ほかは変えない */
+  --color-mascot-outline: light-dark(var(--cocoa-900), var(--night-850));
+  --color-mascot-body: light-dark(var(--mint-300), var(--periwinkle-200));
+  --color-mascot-star: var(--yellow-400);
+  --color-mascot-highlight: var(--yellow-100);
+  --color-mascot-cheek: var(--pink-300);
+  --color-mascot-sweat: var(--sky-300);
+  --color-mascot-white: var(--white);
+
+  /*
+   * 影。ライトとダークで広がりも違うので、2 つの影を重ね、使わないほうを透明にする
+   * （light-dark() は色にしか使えないため）
+   */
+  --shadow-card:
+    0 4px 8px light-dark(rgb(0 0 0 / 6%), transparent),
+    0 4px 12px light-dark(transparent, rgb(0 0 0 / 35%));
+  --shadow-pop:
+    0 4px 10px light-dark(rgb(79 196 163 / 40%), transparent),
+    0 4px 14px light-dark(transparent, rgb(148 154 243 / 35%));
+  --shadow-header: 0 1px 4px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 35%));
+
+  /* 文字の大きさと行の高さ */
+  --text-caption: 0.75rem;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-heading: 1.25rem;
+  --text-title: 1.5rem;
+  --text-seat-number: 1.625rem;
+  --leading-body: 1.7;
+  --leading-heading: 1.3;
+
+  /* 角の丸み */
+  --radius-card: 22px;
+  --radius-control: 8px;
+  --radius-tag: 6px;
+  --radius-pill: 999px;
+
+  /* 大きさ。余白は 4px 刻みで書き、トークンにしない */
+  --spacing-tap: 44px;
+  --container-content: 680px;
+}
