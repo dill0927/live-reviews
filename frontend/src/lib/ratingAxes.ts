@@ -1,3 +1,5 @@
+import { Eye, HandHeart, Store, TrainFront, type LucideIcon } from "lucide-react";
+
 // 4 軸評価の軸。キーの英語名は仮（データモデルで決まったら合わせる）。名前は CONTEXT.md に従う
 export const RATING_AXES = [
   { key: "visibility", label: "見やすさ", emoji: "👀" },
@@ -7,6 +9,14 @@ export const RATING_AXES = [
 ] as const;
 
 export type RatingAxisKey = (typeof RATING_AXES)[number]["key"];
+
+// 軸ごとのアイコン。評価のアイコン（AxisIconRating）と、評価の入力（RatingInput）の見出しで使う
+export const RATING_AXIS_ICONS: Record<RatingAxisKey, LucideIcon> = {
+  visibility: Eye,
+  fanService: HandHeart,
+  facilities: Store,
+  access: TrainFront,
+};
 
 export const RATING_MAX = 5;
 
