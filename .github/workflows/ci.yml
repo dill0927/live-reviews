@@ -1,0 +1,93 @@
+# PR のチェック。develop・main に向けた PR のたびに GitHub のサーバーで動く。
+# 変わった領域のジョブだけを動かし、最後の ci-ok が全体の合否をまとめる。
+# ruleset で必須にするのは ci-ok だけ（.scratch/ci-cd/issues/05-pr-checks.md）。
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+# 同じ PR に push し直したら、古い実行を止める
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # どの領域のファイルが変わったかを判定する。
+  # paths: でワークフローごと飛ばすと、必須の ci-ok が Pending のまま残るため、ここで判定する
+  changes:
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: read
+    outputs:
+      frontend: ${{ steps.filter.outputs.frontend }}
+      backend: ${{ steps.filter.outputs.backend }}
+    steps:
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          # ワークフローと Makefile が変わったときは、全部の領域を流す
+          filters: |
+            workflow: &workflow
+              - '.github/workflows/**'
+              - 'Makefile'
+            frontend:
+              - *workflow
+              - 'frontend/**'
+            backend:
+              - *workflow
+              - 'supabase/**'
+
+  frontend:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: make test-frontend
+      - run: make lint-frontend
+      - run: make build-frontend
+      - run: make build-storybook
+
+  # DB（マイグレーションと pgTAP）。Go の API ができたら、このジョブの最後に Go のテストを足す：
+  #   - filters の backend に Go のコードのパスを足す
+  #   - actions/setup-go（SHA で固定、cache あり）→ sekirepo_api のパスワードの設定（make db-reset と同じ方法）
+  #     → make test-go → golangci/golangci-lint-action（SHA で固定）
+  # 生成物の差分（make gen → git diff --exit-code）と Terraform（fmt -check・validate・向き先の環境だけの plan）は、
+  # それぞれのコードができたときに別のジョブとして足し、ci-ok の needs に加える
+  backend:
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: 2.121.0
+      # DB だけを立てる。立てるときに全マイグレーションを頭から流すので、その確認も兼ねる
+      - run: supabase db start
+      - run: make db-test
+
+  # 全体の合否。if: always() で、前のジョブが落ちても必ず動く。
+  # if: で飛ばされたジョブ（skipped）は成功とみなす
+  ci-ok:
+    if: always()
+    needs: [changes, frontend, backend]
+    runs-on: ubuntu-24.04
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1

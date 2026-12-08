@@ -1,0 +1,31 @@
+# 依存の更新の PR を毎週、既定ブランチ（develop）に向けて作る
+# （.scratch/ci-cd/issues/11-dependency-updates-and-security-scans.md）。
+# minor と patch はエコシステムごとに 1 つの PR にまとめ、major は 1 件ずつ。
+#
+# Go と Terraform のコードができたら、同じ形で足す：
+#   - package-ecosystem: gomod（directory は go.mod のあるフォルダ）
+#   - package-ecosystem: terraform（directories に infrastructure/ の各ルート）
+#     Terraform の plan のジョブ用に、読み取り用の Cloudflare のトークンを Dependabot シークレットにも置く
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
