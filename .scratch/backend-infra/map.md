@@ -1,7 +1,7 @@
 # バックエンド＋インフラ（領域別マップ）
 
 Label: wayfinder:map
-Status: チケットはすべて解決済み（2026-11-02）。「Not yet specified」の 2 つ（CloudFront のキャッシュ・CORS）はフロントエンドのマップで決まった（2026-11-25）。匿名の座席レポの付け替えと、座席レポの書き込みの後の再検証の呼び出し、sitemap 用のエンドポイント、`validation` のエラーの形はフロントエンドのマップから戻ってきた。決まったら戻ってチケットにする（2026-10-26 作成）
+Status: チケットはすべて解決済み（2026-11-02）。「Not yet specified」の 2 つ（CloudFront のキャッシュ・CORS）はフロントエンドのマップで決まった（2026-11-25）。匿名の座席レポの付け替えと、座席レポの書き込みの後の再検証の呼び出し、sitemap 用のエンドポイント、`validation` のエラーの形はフロントエンドのマップから、一時停止中の見分け方・座席レポのコメントの必須・公演名の候補の API は UI/UX のマップから戻ってきた。決まったら戻ってチケットにする（2026-10-26 作成）
 親：[SEKI-REPO リプレイス（メタマップ）](../seki-repo-replace/map.md) の「領域別マップへの引き継ぎ」の 2 番目
 
 ## Destination
@@ -58,6 +58,9 @@ Status: チケットはすべて解決済み（2026-11-02）。「Not yet specif
 - **sitemap 用の座席レポ全件のエンドポイント**：座席レポ全件の `id` と `updated_at` だけを返す（仮：`GET /sitemap/seat-reports`、認証不要、上限 5 万件）。フロントの `sitemap.ts` が 1 時間ごと（`cacheLife('hours')`）に呼ぶ。`GET /seat-reports` をカーソルで最後まで呼ぶと、件数が増えたときに呼び出しが多くなるため。フロントエンドのマップの「[OG 画像・sitemap・generateMetadata](../frontend/issues/13-og-sitemap-metadata.md)」で決まった。縦切り 2（座席レポの閲覧）の前にチケットにする。
 
 - **`validation` のエラーの形**：`errors` を `[{ "pointer": "/ratings/visibility", "detail": "..." }]`（`pointer` は本文の JSON Pointer、RFC 9457 の例と同じ）にし、`detail` は日本語にする（kin-openapi が作る英語のメッセージもそろえる）。フロントは `pointer` を項目名に変えてフォームに付ける。フロントエンドのマップの「[投稿フォームと画像アップロード](../frontend/issues/14-post-form-and-image-upload.md)」で決まった。縦切り 3（匿名での投稿）の前にチケットにする。
+- **一時停止中の見分け方**：Supabase が無料プランで一時停止したとき、フロントが「一時停止中」の画面（寝ているもちもち）を出せるように、Go が何を返すかを決める。HTTP 540 を返すのは Supabase の API で、Go が停止中の DB につなげないときに何を返すか（500・503 など）は未確認。専用の Problem の `type`（例：`paused`）を足すかも含めて決める。UI/UX のマップの「[状態の見せ方](../ui-ux/issues/16-state-presentation.md)」で決まった。縦切り 1 の前にチケットにする。
+- **座席レポのコメントを必須に**：4 軸のコメントの列（`<axis>_comment`）に `not null` を足すマイグレーションと、OpenAPI の本文で 4 つを必須にする。空白だけは不可（Go で trim して確かめる）、文字数の下限はなし。座席レポの移行はしないので、今なら制約を足しても困らない。データモデルの「[座席レポのテーブル](../data-model/issues/09-seat-report-table.md)」の「軸ごとに任意」を改める。UI/UX のマップの「[投稿フローの操作](../ui-ux/issues/17-post-flow-interaction.md)」で決まった。縦切り 3（匿名での投稿）の中で行う。
+- **公演名の候補の API**：選んだアイドルの座席レポにある公演名を、使われている件数の多い順に最大 10 件、入力中の文字を含むものに絞って返す（仮：`GET /idols/{id}/show-titles?q=`）。公演名のマスタは作らない。UI/UX のマップの「[投稿フローの操作](../ui-ux/issues/17-post-flow-interaction.md)」で決まった。縦切り 3 の前にチケットにする。
 
 ## Out of scope
 
