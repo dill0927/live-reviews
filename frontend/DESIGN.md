@@ -133,7 +133,20 @@ WCAG 2.2 AA：文字は 4.5:1 以上、操作する部品の枠線・意味の�
 | 入力欄の枠組み（`FormField`・`TextInput`・`Textarea`、`Field`） | ラベルと入力欄の結びつけ（`for`・`id`）、説明とエラーの文を `aria-describedby` で結びつける、`invalid` のときの `aria-invalid`、`match` が真のときだけエラーの文を出す | ラベル・説明・エラーの見た目、エラーのアイコン（飾り）、入力欄の文字を 16px より小さくしない。`Textarea` は `Field.Control` を `<textarea>` で描く（Base UI に複数行の部品はない）。エラーの文は React Hook Form の `fieldState.error?.message` を `error` に渡す |
 | エリアのボタン（`ChipToggleGroup`、`ToggleGroup`・`Toggle`） | `aria-pressed`、グループの中を矢印キーで移る（Tab ではグループに 1 回だけ入る）、Space・Enter で押す、1 つだけ押された状態にする | グループの名前（`aria-label`）、押されているボタンをもう一度押しても外さない（Base UI は空にする）、44px の的 |
 | カードの外枠（`BubbleCard`、`useRender`） | `render` で要素を差し替える仕組み（一覧ではカード全体をリンクにする） | 吹き出しのしっぽ（`data-shape="bubble"`）、枠線と影 |
+| トーストの土台（`ToastRegion`・`useNotify`、`Toast`） | 知らせを `aria-live="polite"` の場所に出して読み上げる、自動で消す（5 秒）、一度に出す数（3）を超えた古いものに `data-limited`、F6 で通知の場所へ移る、「閉じる」は通知の場所にマウスやフォーカスが入ったときだけ読み上げに出す | 通知の場所の名前（`aria-label="お知らせ"`。既定は英語の「Notifications」）、`priority: 'low'` に固定、下に固定する投稿のリンクより上に出す（`--scroll-padding-bottom` を使う）、44px の「閉じる」。エラーには使わない |
 
-Base UI を使わず、HTML の要素だけで作った部品：ボタン（`<button>`。`type="button"` を既定にする）、文字のリンク・下に固定する投稿のリンク（Next.js の `Link`）、検索欄（`<label>` の中に `<input type="search">`。名前は画面に出さず読み上げにだけ残す）、星の評価・アイコンの評価（`role="img"` と「見やすさ 5 段階中 4」の `aria-label`。星やアイコンの数は、画面に出す数字を四捨五入して数える）、アイドルのタグ、マスコット（`aria-hidden` の SVG）、フッター。
+Base UI を使わず、HTML の要素だけで作った部品：ボタン（`<button>`。`type="button"` を既定にする）、文字のリンク・下に固定する投稿のリンク（Next.js の `Link`）、検索欄（`<label>` の中に `<input type="search">`。名前は画面に出さず読み上げにだけ残す）、星の評価・アイコンの評価（`role="img"` と「見やすさ 5 段階中 4」の `aria-label`。星やアイコンの数は、画面に出す数字を四捨五入して数える）、アイドルのタグ、マスコット（`aria-hidden` の SVG）、フッター、状態の部品（`StateMessage`・`FormErrorBox`・`SkeletonCardList`・`LoginPrompt`）。
+
+## 状態の部品の使い分け
+
+決めた経緯は UI/UX のマップの「状態の見せ方」。どの `kind` でどの文言を出すかは各画面（縦切り）で決める。
+
+| 部品 | 使う場面 | 読み上げ |
+|---|---|---|
+| `StateMessage` | 一覧の場所に出す空の一覧・読み込めない、画面ごと置き換える 404・一時停止中・投稿の完了。もちもちは 1 マス 6px | 文言だけを `role` で囲む（エラーは `alert`、空の一覧・投稿の完了は `status`、404・一時停止中はなし）。画面ごと置き換えるときは `titleAs="h1"` |
+| `FormErrorBox` | 「投稿する」の上。項目に結びつかないエラー（429・401・`unknown` など） | `role="alert"`。出たときにフォーカスを移す。別のエラーに変わったときは親で `key` を変える |
+| `SkeletonCardList` | ブラウザで取る一覧の処理中 | 画面に出さない「座席レポを読み込んでいます」を `role="status"` で |
+| `LoginPrompt` | 匿名の人が使えない操作の代わり（「（ログインして感謝を伝える）」） | ふつうのリンク。戻り先は今のページのパス（クエリは付けない） |
+| `useNotify` | 消えても困らない軽い知らせだけ（引き継ぎの知らせなど） | `polite` |
 
 4 軸の英語のキー（`visibility`・`fanService`・`facilities`・`access`）は `src/lib/ratingAxes.ts` にまとめた仮の名前。データモデルで列の名前が決まったら合わせる。

@@ -1,0 +1,56 @@
+/* 画面の下に出す。下に固定する投稿のリンクがある画面では、その上に出す */
+.toast-region {
+  position: fixed;
+  inset-inline: 16px;
+  inset-block-end: calc(var(--scroll-padding-bottom, 0px) + 16px);
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  max-inline-size: var(--container-content);
+  margin-inline: auto;
+}
+
+.toast-region__toast {
+  border: 2px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-pop);
+
+  /* 一度に出す数（既定は 3）を超えた古いものは隠す */
+  &[data-limited] {
+    display: none;
+  }
+}
+
+.toast-region__content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline-start: 16px;
+}
+
+.toast-region__title {
+  flex: 1;
+  margin: 0;
+  padding-block: 12px;
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.toast-region__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--spacing-tap);
+  block-size: var(--spacing-tap);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.toast-region__close-icon {
+  inline-size: 20px;
+  block-size: 20px;
+}

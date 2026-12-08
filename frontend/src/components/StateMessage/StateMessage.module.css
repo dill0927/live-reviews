@@ -1,0 +1,36 @@
+.state-message {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding-block: 32px;
+  text-align: center;
+}
+
+.state-message__text {
+  display: grid;
+  gap: 8px;
+}
+
+.state-message__title {
+  margin: 0;
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: var(--leading-heading);
+}
+
+.state-message__body {
+  margin: 0;
+}
+
+.state-message__request-id {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+}
+
+/* ボタンが並ぶときは縦に積み、幅をそろえる */
+.state-message__actions {
+  display: grid;
+  gap: 8px;
+  inline-size: min(100%, 320px);
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer/Footer";
 import { Header } from "@/components/Header/Header";
 import { applyStoredThemeScript } from "@/components/ThemeSwitch/theme";
+import { ToastRegion } from "@/components/ToastRegion/ToastRegion";
 import { zenMaruGothic } from "@/styles/fonts";
 import "./globals.css";
 
@@ -18,9 +19,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: applyStoredThemeScript }} />
       </head>
       <body>
-        <Header />
-        {children}
-        <Footer />
+        <ToastRegion>
+          <Header />
+          {children}
+          <Footer />
+        </ToastRegion>
       </body>
     </html>
   );
