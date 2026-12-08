@@ -41,11 +41,14 @@ Status: 進行中（2026-12-03 作成）
 - [日本語 IME でのコンボボックスの確認](issues/11-ime-combobox-prototype.md) — 実機での確認は全部できあがった最後（prod の切り替えの前）に回し、それまでは Base UI の Combobox・Autocomplete で進める（暫定。自分の部品で包んで差し替えやすくする）。試作は `prototype/ime-combobox` に残した
 - [ダークモードの配色](issues/13-dark-mode-palette.md) — ダークは黒系の背景（`#16161c`）に明るめの灰色のカード（`#3a3a48`）、メインはペリウィンクル、飾りはなし。あわせてライトのメインをミント（`#4fc4a3`）に、ヘッダーをページの背景と同じ色に改めた。マスコットの体の色もテーマで変わる。ライト・ダークのトークンの値とコントラストの表はチケットに
 - [トークンと共通の部品の実装](issues/09-tokens-and-components-impl.md) — 土台だけにして、部品は「[共通の部品の実装](issues/15-common-components-impl.md)」に分けた。Tailwind を外し、トークン（`light-dark()` でライト・ダーク。Safari 17.4 以前は切り捨て）・Zen Maru Gothic（先読みなし）・ダークモードのスイッチとヘッダー・vitest-axe・Storybook（Next.js 16.4 で動いた）・`frontend/DESIGN.md`・手で確かめる項目の一覧を入れた。端末と同じテーマに戻したら保存した値を消す、に改めた
+- [座席レポの OG カードとトップの OG 画像の見た目](issues/14-og-card-design.md) — どちらもミントの地に白いチケットの形。座席レポは本体に公演名（なければ会場名）・アイドル・会場・4 軸の評価（軸ごとのアイコン＋星＋数字）、半券に座席とロゴ、うちわを持ったもちもち。長い文字は小さくする・行数で切る・「…」。トップのキャッチコピーは仮で縦切り 1 で決める。試作は `prototype/og-card`
+- [共通の部品の実装](issues/15-common-components-impl.md) — 部品 14 個（ボタン・リンク・下に固定する投稿のリンク・入力欄の枠組み・検索欄・エリアのボタン・フッター・カードの外枠・星とアイコンの評価・アイドルのタグ・マスコットなど）を入れた。CSS Modules は BEM の完全なクラス名とブラケット記法にそろえた。エリアのボタンは、中を矢印キーで移る作りのまま。iPhone の VoiceOver の確認は縦切り 1 に回した
+- [状態の見せ方](issues/16-state-presentation.md) — エラーはすべて起きた場所のそばに出し、トーストは軽い知らせだけ。投稿の完了は専用の画面（URL は変えない）で「X で共有する」に誘う。処理中は一覧は骨組み・送信中はボタン・画像はその枠で。匿名の人が使えない操作は「（ログインして感謝を伝える）」で誘い、いいねは「ありがとう」に改めた（CONTEXT.md）。部品は「[状態の部品の実装](issues/18-state-components-impl.md)」に分けた。試作は `prototype/state-presentation`
+- [投稿フローの操作](issues/17-post-flow-interaction.md) — 1 ページで、4 軸は星のラジオボタン（最初は未選択）、コメント欄は開いたまま。コメントは 4 軸とも必須に改め、音の聞こえ方は見やすさのコメントで補う（CONTEXT.md）。軸の説明はプレースホルダーの問いかけ、軸のカードは角 8px・薄い枠線・影なし。座席番号は「チケットに書いてあるとおりに」、公演名は同じアイドルの既存の公演名を件数順に候補に出す（API は申し送り）。匿名には「匿名ユーザーとして投稿されます。」。`RatingInput` は「[4 軸評価の入力の部品の実装](issues/19-rating-input-impl.md)」に分けた。試作は `prototype/post-flow`
+- [状態の部品の実装](issues/18-state-components-impl.md) — `StateMessage`（`role` は文言だけ・`titleAs` で見出しに）・`FormErrorBox`（出たらフォーカス）・`SkeletonCardList`・`LoginPrompt`（戻り先はパスだけ）・トーストの土台（`ToastRegion`・`useNotify`、通知の場所の名前は「お知らせ」）を入れた。Safari と VoiceOver の手での確認は縦切り 1 に回した
 
 ## Not yet specified
 
-- **状態の見せ方**：空・エラー・処理中などに出すマスコットの絵は [マスコットのドット絵](issues/10-mascot-pixel-art.md) で決まった（場面と表情の表を参照）。エラー（`ApiError` の `kind` ごと）・処理中・空の一覧・一時停止中（HTTP 540）・429 の残り時間・画像の変換中（申し送り：[画像パイプラインの決定](../seki-repo-replace/issues/08-image-pipeline-decision.md)、[データストアと認証基盤の選定](../seki-repo-replace/issues/06-datastore-auth-selection.md)、[ブラウザでの認証と XSS 対策](../frontend/issues/05-auth-in-browser.md)）。トーストを使うなら Base UI の Toast（[UI ライブラリとアイコン・トーストの決定](issues/06-ui-library-decision.md)）。トーストに出すか画面に出すかをここで決める。
-- **投稿フローの操作**：4 軸評価の入力の仕方、公演名の書き方をそろえる誘導（例の提示、既存の公演名を候補に出す。申し送り：[座席レポのテーブル](../data-model/issues/09-seat-report-table.md)）、アイドルの追加、画像の選択・並べ替え・変換待ち、匿名から本登録へ誘う場面（申し送り：[投稿フォームと画像アップロード](../frontend/issues/14-post-form-and-image-upload.md)）。試作で決める（アイドル・公演名は Base UI の Combobox・Autocomplete で暫定。[日本語 IME でのコンボボックスの確認](issues/11-ime-combobox-prototype.md)）。日付は `<input type="date" max>`、画像の並べ替えは「上へ・下へ」のボタンから考える（Base UI に部品がないため）。
 - **画面ごとの仕上げ**：縦切り 1〜7 の各画面を、縦切りが終わった後に磨く。どの縦切りの後に何をするかは、縦切りが進んでから切る。
 
 ## Out of scope

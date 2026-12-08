@@ -1,7 +1,7 @@
 # 共通の部品の実装
 
 Type: task
-Status: open
+Status: resolved（2026-12-08）
 Blocked by: 09
 
 ## Question
@@ -24,3 +24,54 @@ Blocked by: 09
 **置き場所**：`src/components/<部品名>/` に部品ごとのフォルダを作り、`<部品名>.tsx`・`.module.css`・`.stories.tsx`・`.test.tsx` を並べる。
 
 部品ごとに、vitest-axe のテスト、ストーリー、ライブラリが受け持つこと（フォーカスの出入り・キーボード操作・ARIA 属性）の書き出し、手で確かめる項目の一覧（`docs/`）での確認を行う。4 軸の色の `-soft`（薄い背景用）と、状態の色の成功・情報は、まだトークンにしていない。使う部品ができたら足し、`DESIGN.md` の表とコントラストの表も直す。上に残す検索欄・下に固定する投稿のボタンを作ったら、その高さを `--scroll-padding-top`・`--scroll-padding-bottom` に入れる。最後に、`docs/accessibility-manual-checks.md` の項目（キーボード・iPhone の VoiceOver・拡大）を、土台のチケットで作ったヘッダーとスイッチも含めて手で確かめ、記録の欄に書く。
+
+## Answer
+
+**縦切り 1〜3 で使う共通の部品 14 個を `develop` に入れた**（コミット `3aad247`）。iPhone の VoiceOver での確認だけは、音が出せない場所だったので縦切り 1 の確認に回した。
+
+### 作った部品（`src/components/`）
+
+| 部品 | 中身 |
+|---|---|
+| `Button` | `<button>`。`variant` は `filled`（塗り）・`outline`（枠線）。`type="button"` が既定 |
+| `TextLink` | Next.js の `Link`。下線付き |
+| `FixedPostLink` | 画面の下に固定する投稿のリンク（別の画面へ移るのでボタンではなくリンク）。自分がある画面でだけ `--scroll-padding-bottom` を入れる |
+| `FormField`・`TextInput`・`Textarea` | Base UI の `Field`。`label`・`description`・`error`（React Hook Form の `fieldState.error?.message`）を渡す。エラーはアイコン＋文字 |
+| `SearchField` | `<input type="search">`。名前は読み上げにだけ残す |
+| `ChipToggleGroup` | エリアのボタン。Base UI の `ToggleGroup`。いつも 1 つだけ押された状態にする |
+| `Footer` | マスコット付きのロゴ・「ライブの座席レポ共有サービス」・利用規約・プライバシーポリシー・コピーライト（会場一覧・マイページは載せない。ユーザーと決めた） |
+| `BubbleCard` | カードの外枠。`shape` は `bubble`（しっぽあり）・`plain`。Base UI の `useRender` で、一覧ではカード全体をリンクにできる |
+| `StarRating`・`AxisIconRating` | 星・軸ごとのアイコン（軸の色）＋数字。読み上げは「見やすさ 5 段階中 4」 |
+| `IdolTag` | アイドルのタグ |
+| `Mascot` | もちもち。`expression`（8 つ）・`item`（なし・ペンライト・うちわ）・`pixelSize`・`bouncing`。投稿の完了の 4 つ（`POSTED_EXPRESSIONS`）からランダムに選ぶのは画面 |
+
+ヘッダーのロゴの横にマスコット（ペンライト）を足し、`layout.tsx` にフッターを置いた。
+
+### 作りながら決めたこと
+
+- **CSS Modules の書き方を styling スキルにそろえた**（ユーザーと決めた）：BEM の完全なクラス名（`.search-field__icon`）・TSX はブラケット記法（`styles["search-field__icon"]`）・状態で変わる値は `--_` の変数。名前で検索したとき CSS と TSX がすぐ見つかるようにするため。土台で作ったヘッダーとスイッチも直した。SCSS 前提の部分（mixin・`rem()`）は素の CSS なので使わない。`DESIGN.md` のルールに書いた。
+- **部品の `className` は外から渡させない**（props から外した）。見た目は部品の中で完結させ、並べ方・間の余白は親が持つ。
+- **星・アイコンの数は、画面に出す数字から数える**。3.46 を「3.5」と出しながら星を 3 つにしていた食い違いを、ブラウザで見て直した。
+- **4 軸の英語のキー**（`visibility`・`fanService`・`facilities`・`access`）は仮。データモデルで列の名前が決まっていないので、`src/lib/ratingAxes.ts` にまとめた。
+- **トークン**：フッターの上の境目に `--shadow-footer` を足した。4 軸の `-soft` と状態の色の成功・情報は、使う部品がまだないので足していない（状態の見せ方・投稿フローの操作で要るときに足す）。
+- **`--scroll-padding-top` は入れていない**。上に残すのは検索欄とエリアのボタンの並びで、並べ方は会場ページ（縦切り 2）で決まるため、そこで入れる。
+- `storybook-static/`（`npm run build-storybook` の出力）を ESLint の対象から外した。土台のチケットのときから、Storybook をビルドした後は `npm run lint` が 1 万件以上のエラーを出す状態だった。
+
+### 確かめたこと
+
+- `npm test`（型チェックとテスト 28 件。部品ごとに vitest-axe）・`npm run lint`・`npm run build`・`npm run build-storybook` が通る。
+- Storybook（Chromium、幅 390px）で、主なストーリーをライト・ダークで見た。
+- キーボード（Chromium）：検索欄は枠全体にフォーカスの線が出る。エリアのボタンは Tab でグループに 1 回入り、矢印キーで移り、Space で押せ、Tab で外へ出る。
+- 幅 320px：ヘッダー・フッター・エリアのボタン（8 個）・長いエラーの文で、横にはみ出さない。
+
+### 手での確認（2026-12-08、Mac の Safari）
+
+- キーボード（1-1・1-3・1-6）・200% 拡大（3-1）・動きを減らす設定（4-1）は、ヘッダーとスイッチも含めてすべて OK。記録は `docs/accessibility-manual-checks.md`。
+- **エリアのボタンは、Tab ではグループに 1 回だけ入り、中は矢印キーで移る作りのままにした**（ユーザーと決めた）。確認のとき、Tab でほかのボタンに移らないことに戸惑ったが、Base UI の既定で WAI-ARIA の手本（APG）のツールバーと同じ作りであり、エリアが多くても Tab 1 回で一覧へ進めるほうを取った。手で確かめる項目の 1-1 に、グループの中は矢印キーで移ることを書き足した。
+- **iPhone の VoiceOver（2-1）は未**。縦切り 1 の画面ができたときの確認で、部品の読み上げ（「見やすさ 5 段階中 4」、エラーの文、エリアのボタンの押された状態、マスコットを読まないこと）もまとめて確かめる。
+- 自分の Mac の外（iPhone）から Storybook を開くときは、`npm run storybook -- --host 0.0.0.0` を使わない。同じネットワークの人がプロジェクトのファイルを書き換えられる窓口が開くため。`npm run build-storybook` で作ったものを配る（読むだけ）。
+
+### 他のチケットへ
+
+- CONTEXT.md は変えない。ADR は残さない（部品の書き方は `DESIGN.md` で戻せる）。
+- マップの「状態の見せ方」「投稿フローの操作」を、新しいチケットにした。
