@@ -110,3 +110,7 @@ lib/api/validation-errors.ts      ← pointer → RHF の項目名
 - [バックエンド＋インフラ](../../backend-infra/map.md) へ：`validation` の `errors` は `[{ pointer, detail }]`（`pointer` は本文の JSON Pointer）。`detail` は日本語にし、kin-openapi が作る英語のメッセージも日本語にそろえる。縦切り 3 の前に決める。
 - 「[環境変数と dev/prod の切り替え](15-env-and-environments.md)」へ：CSP の `connect-src` に S3 のアップロード用のオリジン（presigned POST の URL のオリジン）を足す。
 - UI/UX のマップへ：変換待ちの打ち切り・失敗の表示、「投稿する」を押せない理由の見せ方、項目に結びつかないエラーの見せ方、編集できないときの表示。
+
+補足（2026-12-08、UI/UX のマップの「[状態の見せ方](../../ui-ux/issues/16-state-presentation.md)」から）：変換待ちの打ち切り・失敗は同じ表示（「画像をアップロードできませんでした。削除して、もう一度選んでください。」と「削除」）、「投稿する」を押せない理由はボタンの上に出して `aria-describedby` で結ぶ、項目に結びつかないエラーは「投稿する」の上の箱（フォーカスを移す）。投稿の後は完了の画面に入れ替える。
+
+補足（2026-12-08、UI/UX のマップの「[投稿フローの操作](../../ui-ux/issues/17-post-flow-interaction.md)」から）：4 軸のコメントは必須に改めた（zod で空白だけを不可にする）。評価は `number | null` で最初は未選択。公演名の候補はアイドルを選んだ後に `GET /idols/{id}/show-titles`（仮）から出す。`IdolCombobox` は `Combobox.Label` ではなく `FormField`（`Field.Label`）か `<label>` で名前を付ける。
