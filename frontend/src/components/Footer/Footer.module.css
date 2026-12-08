@@ -1,0 +1,59 @@
+.footer {
+  background: var(--color-header-bg);
+  box-shadow: var(--shadow-footer);
+}
+
+.footer__content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-inline-size: var(--container-content);
+  margin-inline: auto;
+  padding: 24px 16px;
+  font-size: var(--text-small);
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  min-block-size: var(--spacing-tap);
+  color: var(--color-accent-text);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: var(--leading-heading);
+  text-decoration: none;
+}
+
+.footer__tagline {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* リンクの的を 44px にする（文字のリンクは行の高さだけでは届かない） */
+.footer__link-item {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--spacing-tap);
+}
+
+.footer__copyright {
+  margin: 0;
+  color: var(--color-text-muted);
+}

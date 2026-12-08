@@ -1,0 +1,39 @@
+.axis-icon-rating {
+  --_axis-color: var(--color-axis-visibility);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &[data-axis="fanService"] {
+    --_axis-color: var(--color-axis-fan-service);
+  }
+  &[data-axis="facilities"] {
+    --_axis-color: var(--color-axis-facilities);
+  }
+  &[data-axis="access"] {
+    --_axis-color: var(--color-axis-access);
+  }
+}
+
+.axis-icon-rating__icons {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.axis-icon-rating__icon {
+  --_icon-color: var(--color-star-off);
+
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--_icon-color);
+
+  &[data-lit="true"] {
+    --_icon-color: var(--_axis-color);
+  }
+}
+
+.axis-icon-rating__value {
+  font-weight: 700;
+  line-height: var(--leading-heading);
+}

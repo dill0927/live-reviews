@@ -1,0 +1,31 @@
+.button {
+  --_background: var(--color-accent);
+  --_color: var(--color-on-accent);
+  --_border-color: var(--color-accent);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: var(--spacing-tap);
+  padding: 8px 20px;
+  border: 2px solid var(--_border-color);
+  border-radius: var(--radius-control);
+  background: var(--_background);
+  color: var(--_color);
+  font: inherit;
+  font-weight: 700;
+  line-height: var(--leading-heading);
+  cursor: pointer;
+
+  &[data-variant="outline"] {
+    --_background: var(--color-surface);
+    --_color: var(--color-accent-text);
+    --_border-color: var(--color-border-control);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

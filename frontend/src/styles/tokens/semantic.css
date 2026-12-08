@@ -69,6 +69,7 @@
     0 4px 10px light-dark(rgb(79 196 163 / 40%), transparent),
     0 4px 14px light-dark(transparent, rgb(148 154 243 / 35%));
   --shadow-header: 0 1px 4px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 35%));
+  --shadow-footer: 0 -1px 4px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 35%));
 
   /* 文字の大きさと行の高さ */
   --text-caption: 0.75rem;

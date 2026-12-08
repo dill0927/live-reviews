@@ -1,0 +1,10 @@
+.idol-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-tag);
+  background: var(--color-tag);
+  color: var(--color-on-tag);
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+}

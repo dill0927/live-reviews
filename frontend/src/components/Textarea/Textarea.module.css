@@ -1,0 +1,26 @@
+.textarea {
+  --_border-color: var(--color-border-control);
+
+  inline-size: 100%;
+  min-block-size: calc(var(--leading-body) * 4em + 20px);
+  padding: 8px 12px;
+  border: 2px solid var(--_border-color);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-body);
+  resize: vertical;
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &[aria-invalid="true"] {
+    --_border-color: var(--color-error-text);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}

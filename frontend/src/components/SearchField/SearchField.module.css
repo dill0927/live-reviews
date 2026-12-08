@@ -1,0 +1,52 @@
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 12px;
+  border: 2px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+
+  /* 入力欄そのものではなく、虫眼鏡を含めた枠全体にフォーカスの線を出す */
+  &:has(:focus-visible) {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.search-field__icon {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+/* 画面からは隠し、読み上げには残す */
+.search-field__label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.search-field__input {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: var(--spacing-tap);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-body);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}

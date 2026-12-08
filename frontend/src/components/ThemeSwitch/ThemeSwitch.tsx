@@ -15,14 +15,14 @@ export function ThemeSwitch() {
 
   return (
     <Switch.Root
-      className={styles.root}
+      className={styles["theme-switch"]}
       aria-label="ダークモード"
       checked={isDark}
       onCheckedChange={toggleTheme}
     >
-      <Switch.Thumb className={styles.thumb} />
-      <Sun className={styles.icon} aria-hidden />
-      <Moon className={styles.icon} aria-hidden />
+      <Switch.Thumb className={styles["theme-switch__thumb"]} />
+      <Sun className={styles["theme-switch__icon"]} aria-hidden />
+      <Moon className={styles["theme-switch__icon"]} aria-hidden />
     </Switch.Root>
   );
 }

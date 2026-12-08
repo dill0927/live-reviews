@@ -1,4 +1,4 @@
-.root {
+.theme-switch {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -13,7 +13,7 @@
   cursor: pointer;
 }
 
-.thumb {
+.theme-switch__thumb {
   position: absolute;
   inset-block-start: 2px;
   inset-inline-start: 2px;
@@ -28,7 +28,7 @@
   }
 }
 
-.icon {
+.theme-switch__icon {
   position: relative;
   inline-size: 32px;
   block-size: 20px;

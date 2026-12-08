@@ -1,0 +1,26 @@
+.chip-toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-toggle-group__chip {
+  --_background: var(--color-surface);
+  --_color: var(--color-accent-text);
+
+  min-block-size: var(--spacing-tap);
+  padding: 4px 16px;
+  border: 2px solid var(--color-border-control);
+  border-radius: var(--radius-tag);
+  background: var(--_background);
+  color: var(--_color);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 700;
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    --_background: var(--color-accent);
+    --_color: var(--color-on-accent);
+  }
+}

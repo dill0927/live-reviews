@@ -1,0 +1,26 @@
+.text-input {
+  --_border-color: var(--color-border-control);
+
+  inline-size: 100%;
+  min-block-size: var(--spacing-tap);
+  padding: 8px 12px;
+  border: 2px solid var(--_border-color);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  /* iPhone の Safari は 16px 未満の入力欄にフォーカスすると画面を拡大するので、本文の大きさを下回らない */
+  font-size: var(--text-body);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &[aria-invalid="true"] {
+    --_border-color: var(--color-error-text);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}

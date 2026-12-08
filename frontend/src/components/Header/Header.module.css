@@ -3,7 +3,7 @@
   box-shadow: var(--shadow-header);
 }
 
-.inner {
+.header__content {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -13,9 +13,10 @@
   padding: 8px 16px;
 }
 
-.logo {
+.header__logo {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-block-size: var(--spacing-tap);
   color: var(--color-accent-text);
   font-size: var(--text-heading);

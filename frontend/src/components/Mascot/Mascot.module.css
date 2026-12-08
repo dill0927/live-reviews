@@ -1,0 +1,14 @@
+.mascot {
+  display: block;
+
+  /* 処理中の「跳ねる」。2 コマで上下する。動きを減らす設定では globals.css が止める */
+  &[data-bouncing="true"] {
+    animation: mascot-bounce 0.6s steps(2, jump-none) infinite alternate;
+  }
+}
+
+@keyframes mascot-bounce {
+  to {
+    translate: 0 -12%;
+  }
+}
