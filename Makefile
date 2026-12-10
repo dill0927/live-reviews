@@ -11,7 +11,8 @@ test: test-frontend
 
 # CI（.github/workflows/ci.yml）も、以下の領域ごとのターゲットを呼ぶ
 
-# フロントの型チェックと単体テスト（tsc --noEmit && vitest run）
+# フロントの型チェックと単体テスト（next typegen && tsc --noEmit && vitest run）
+# next typegen は LayoutProps などの型を .next/types に作る（CI には .next がないため）
 test-frontend:
 	npm --prefix frontend test
 
